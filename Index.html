@@ -2,6 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Penjana Prompt Guru</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -170,6 +171,8 @@ h3.sub{font-size:14px;margin-top:18px;color:var(--mut);font-weight:500}
 
 <script>
 {
+// Pautan web app Apps Script (berakhir dengan /exec)
+const API='https://script.google.com/macros/s/AKfycbzshjUxntPzVQ1-DwrHsVlWsV2KjgReEp-oyfn3XawMjZPTNll7fe9RIUTXIeKtuIk1dA/exec';
 const L={
  peranan:['Guru arus perdana','Guru Pendidikan Khas','Pensyarah / jurulatih guru','Pentadbir sekolah','Guru bimbingan & kaunseling','Ibu bapa / penjaga','Lain-lain'],
  bahan:['Poster','Infografik','Slaid persembahan','Video','Audio / podcast','Nota ringkas','Lembaran kerja','Kuiz','Rancangan Pengajaran Harian (RPH)','Rancangan Pendidikan Individu (RPI)','Rubrik pentaksiran','Cerita sosial','Bahan bantu mengajar (BBM)','Lain-lain'],
@@ -290,14 +293,19 @@ hist();
 function rekod(){const c=ctx(),now=new Date(),pad=n=>String(n).padStart(2,'0'),p=isPPKI();
   return{id:now.getTime().toString(36)+Math.random().toString(36).slice(2,7),masa:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`,nama:v('nama'),sekolah:v('sekolah'),peranan:v('peranan'),bahan:c.bahan,framework:FW[fw].n,subjek:v('subjek'),topik:v('topik'),audiens:v('audiens'),tahap:v('audiens')==='Murid'&&isGuru()?v('tahap'):'',kategori:p?`${v('kategori')} (${v('peringkat')}, fungsi ${v('fungsi')})`:'',keperluan:p?kep().join(', '):'',konsep:konsep(),warna:warna(),bahasa:v('bahasa'),prompt:prompt()}}
 function simpanLokal(r){try{const h=JSON.parse(localStorage.getItem('pg-hist')||'[]');h.unshift(r);localStorage.setItem('pg-hist',JSON.stringify(h.slice(0,30)))}catch(e){}hist()}
-$('save').onclick=()=>{
-  const r=rekod();simpanLokal(r);
-  if(!(window.google&&google.script&&google.script.run)){flash('Disimpan dalam pelayar ini sahaja (pratonton).');return}
-  $('save').disabled=true;flash('Menyimpan ke Google Sheets…');
-  google.script.run
-    .withSuccessHandler(()=>{$('save').disabled=false;flash('<b>Disimpan</b> ke pangkalan data Google Sheets. Terima kasih!')})
-    .withFailureHandler(err=>{$('save').disabled=false;flash('Gagal menyimpan: '+esc(err&&err.message||err)+'. Prompt masih boleh disalin.')})
-    .simpanRekod(r);
+$('save').onclick=async()=>{
+  const r=rekod();simpanLokal(r);$('save').disabled=true;flash('Menyimpan ke Google Sheets…');
+  const body=JSON.stringify(r);
+  try{
+    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
+    const j=await res.json();
+    if(j&&j.ok)flash('<b>Disimpan</b> ke pangkalan data Google Sheets. Terima kasih!');
+    else flash('Gagal menyimpan: '+esc(j&&j.error||'ralat tidak diketahui')+'. Prompt masih boleh disalin.');
+  }catch(e){
+    try{await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});flash('<b>Dihantar</b> ke Google Sheets.')}
+    catch(x){flash('Tiada sambungan internet. Rekod disimpan dalam pelayar ini sahaja.')}
+  }
+  $('save').disabled=false;
 };
 }
 </script>
