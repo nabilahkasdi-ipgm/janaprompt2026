@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Penjana Prompt Guru</title>
+<title>Rakan Prompt Anda</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: profesional, tenang, berteknologi tinggi
+/* VOICE: profesional, tenang, berteknologi tinggi; dwibahasa
    IDEA: konsol kawalan AI — panel kaca di atas grid bercahaya
    PICTURE: panel prompt hidup dengan komponen framework bercahaya
    COLOUR and TYPE: hitam-biru #060a14, sian #22e1ff, ungu #8b6cff; Space Grotesk + Inter + JetBrains Mono
@@ -15,7 +15,7 @@
 :root{color-scheme:dark;--bg:#060a14;--panel:rgba(16,26,46,.72);--ink:#e8f1ff;--mut:#8ea3c0;--line:rgba(120,190,255,.18);--cy:#22e1ff;--vi:#8b6cff;--grad:linear-gradient(135deg,#22e1ff,#8b6cff)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(900px 500px at 85% -10%,rgba(139,108,255,.22),transparent 60%),radial-gradient(700px 420px at 0% 10%,rgba(34,225,255,.14),transparent 60%),linear-gradient(rgba(120,190,255,.05) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(120,190,255,.05) 1px,transparent 1px) 0 0/40px 40px,var(--bg);background-attachment:fixed}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -29,14 +29,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top h1{font-size:clamp(30px,4.4vw,46px)}
 .top h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top p{margin:6px 0 0;color:var(--mut);max-width:64ch}
+.ttl{flex:1 1 360px}
+.lang{display:flex;border:1px solid var(--line);border-radius:12px;padding:4px;background:rgba(6,10,20,.6);flex:none}
+.lang button{border:0;background:none;color:var(--mut);padding:8px 14px;min-height:40px;border-radius:9px;cursor:pointer;font-weight:600;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--grad);color:#060a14}
 </style>
-<header class="top"><div class="in"><div class="logo">AI</div><div><h1>Penjana <span>Prompt</span> Guru</h1><p>Pilih bahan, murid dan gaya reka bentuk. Sistem memadankan framework yang sesuai dan menyusun prompt yang siap untuk disalin.</p></div></div></header>
+<header class="top"><div class="in"><div class="logo">AI</div><div class="ttl"><h1 id="appName">Rakan <span>Prompt</span> Anda</h1><p data-t="tag"></p></div>
+<div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="ms" aria-pressed="true">BM</button><button type="button" data-l="en" aria-pressed="false">English</button></div></div></header>
 
 <style>
 .wrap{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-.card{position:relative}.card:has(details[open]){z-index:20}
+.card{position:relative;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.card:has(details[open]){z-index:20}
 .card h2{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .n{width:28px;height:28px;border-radius:8px;border:1px solid var(--cy);color:var(--cy);display:grid;place-items:center;font:600 14px 'Space Grotesk',system-ui,sans-serif;flex:none;box-shadow:0 0 12px rgba(34,225,255,.3) inset}
 .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
@@ -65,82 +70,82 @@ textarea{resize:vertical;line-height:1.45}
 .pk input[type=color]{width:52px;height:46px;border:1px solid var(--line);border-radius:12px;background:rgba(6,10,20,.7);padding:4px;cursor:pointer}
 .chk{display:flex!important;gap:8px;align-items:center;margin:0 0 0 6px!important;color:var(--ink)!important;font-size:14px!important;min-height:44px;cursor:pointer}
 .chk input{accent-color:#22e1ff;width:18px;height:18px}
-.mk{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(3,6,12,.45)}
-.mk span{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink)}
-.mk i{font:700 14px 'Space Grotesk',system-ui,sans-serif;font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#060a14}
-.mk em{font-style:normal;color:var(--mut);font-size:13px}
-.mk em::before{content:'· '}
-.lengkap{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px}
-.lengkap span{padding:5px 10px;border-radius:999px;border:1px solid var(--line)}
-.lengkap .ok{color:#7ff0c4;border-color:rgba(127,240,196,.4)}
-.lengkap .no{color:#ffb4a8;border-color:rgba(255,140,120,.5);background:rgba(255,120,100,.08)}
-.lengkap .sy{color:#ffd98a;border-color:rgba(255,200,100,.45)}
 [hidden]{display:none!important}
 </style>
 <main class="wrap">
 <div>
-  <section class="card"><h2><span class="n">1</span>Pengguna</h2>
+  <section class="card"><h2><span class="n">1</span><span data-t="s1"></span></h2>
     <div class="g">
-      <div><label for="nama">Nama <span class="hint">(pilihan)</span></label><input type="text" id="nama" autocomplete="name"></div>
-      <div><label for="sekolah">Sekolah / institusi <span class="hint">(pilihan)</span></label><input type="text" id="sekolah"></div>
-      <div class="full"><label for="peranan">Peranan anda</label><select id="peranan"></select></div>
+      <div><label for="nama"><span data-t="nama"></span> <span class="hint" data-t="pil"></span></label><input type="text" id="nama" autocomplete="name"></div>
+      <div><label for="sekolah"><span data-t="sekolah"></span> <span class="hint" data-t="pil"></span></label><input type="text" id="sekolah"></div>
+      <div class="full"><label for="peranan" data-t="peranan"></label><select id="peranan"></select></div>
     </div>
   </section>
-  <section class="card"><h2><span class="n">2</span>Bahan &amp; kandungan</h2>
+  <section class="card"><h2><span class="n">2</span><span data-t="s2"></span></h2>
     <div class="g">
-      <div class="full"><label for="bahan">Bahan yang ingin dihasilkan</label><select id="bahan"></select></div>
-      <div class="full" id="bahanLainBox" hidden><label for="bahanLain">Nyatakan bahan</label><input type="text" id="bahanLain" placeholder="Contoh: kad imbas, papan cerita"></div>
-      <div><label for="subjek">Subjek</label><input type="text" id="subjek" placeholder="Contoh: Sains"></div>
-      <div><label for="topik">Topik</label><input type="text" id="topik" placeholder="Contoh: Keperluan asas tumbuhan"></div>
-      <div class="full"><label for="objektif">Objektif / standard pembelajaran</label><textarea id="objektif" rows="2" placeholder="Contoh: Murid dapat menyatakan tiga keperluan asas tumbuhan."></textarea></div>
-      <div class="full"><label for="isi">Isi penting yang mesti ada <span class="hint">(disyorkan)</span></label><textarea id="isi" rows="2" placeholder="Contoh: air, cahaya matahari, udara; contoh tumbuhan di sekolah"></textarea></div>
-      <div class="full"><label for="tempoh">Saiz, tempoh atau bilangan <span class="hint" id="tempohHint">(kosongkan untuk guna cadangan)</span></label><input type="text" id="tempoh" placeholder="Contoh: A3 menegak, 60 minit, 10 slaid"></div>
+      <div class="full"><label for="bahan" data-t="bahan"></label><select id="bahan"></select></div>
+      <div class="full" id="bahanLainBox" hidden><label for="bahanLain" data-t="bahanLain"></label><input type="text" id="bahanLain" data-tp="phBahanLain"></div>
+      <div><label for="subjek" data-t="subjek"></label><input type="text" id="subjek" data-tp="phSubjek"></div>
+      <div><label for="topik" data-t="topik"></label><input type="text" id="topik" data-tp="phTopik"></div>
+      <div class="full"><label for="objektif" data-t="objektif"></label><textarea id="objektif" rows="2" data-tp="phObjektif"></textarea></div>
+      <div class="full"><label for="isi"><span data-t="isi"></span> <span class="hint" data-t="sy"></span></label><textarea id="isi" rows="2" data-tp="phIsi"></textarea></div>
+      <div class="full"><label for="tempoh"><span data-t="tempoh"></span> <span class="hint" data-t="tempohHint"></span></label><input type="text" id="tempoh"></div>
     </div>
   </section>
-  <section class="card"><h2><span class="n">3</span>Sasaran pengguna</h2>
+  <section class="card"><h2><span class="n">3</span><span data-t="s3"></span></h2>
     <div class="g">
-      <div><label for="audiens">Audiens</label><select id="audiens"></select></div>
-      <div id="tahapBox"><label for="tahap">Tahap murid</label><select id="tahap"></select></div>
-      <div class="kelasF"><label for="penguasaan">Tahap penguasaan kelas</label><select id="penguasaan"></select></div>
-      <div class="kelasF"><label for="bilangan">Bilangan murid <span class="hint">(pilihan)</span></label><input type="text" id="bilangan" inputmode="numeric" placeholder="Contoh: 28"></div>
+      <div><label for="audiens" data-t="audiens"></label><select id="audiens"></select></div>
+      <div id="tahapBox"><label for="tahap" data-t="tahap"></label><select id="tahap"></select></div>
+      <div class="kelasF"><label for="penguasaan" data-t="penguasaan"></label><select id="penguasaan"></select></div>
+      <div class="kelasF"><label for="bilangan"><span data-t="bilangan"></span> <span class="hint" data-t="pil"></span></label><input type="text" id="bilangan" inputmode="numeric" data-tp="phBil"></div>
     </div>
-    <div class="ppki" id="ppkiBox" hidden><b>Butiran murid PPKI</b>
+    <div class="ppki" id="ppkiBox" hidden><b data-t="ppkiT"></b>
       <div class="g">
-        <div><label for="kategori">Kategori</label><select id="kategori"></select></div>
-        <div><label for="peringkat">Peringkat</label><select id="peringkat"></select></div>
-        <div><label for="fungsi">Tahap fungsi</label><select id="fungsi"></select></div>
-        <div><label>Keperluan khusus</label><details class="ms" id="kepBox"><summary id="kepSum">Tiada dipilih</summary><div class="box" id="keperluan"></div></details></div>
+        <div><label for="kategori" data-t="kategori"></label><select id="kategori"></select></div>
+        <div><label for="peringkat" data-t="peringkat"></label><select id="peringkat"></select></div>
+        <div><label for="fungsi" data-t="fungsi"></label><select id="fungsi"></select></div>
+        <div><label data-t="keperluan"></label><details class="ms" id="kepBox"><summary id="kepSum"></summary><div class="box" id="keperluan"></div></details></div>
       </div>
     </div>
   </section>
-  <section class="card"><h2><span class="n">4</span>Reka bentuk</h2>
+  <section class="card"><h2><span class="n">4</span><span data-t="s4"></span></h2>
     <div class="g">
-      <div><label for="konsep">Konsep reka bentuk</label><select id="konsep"></select></div>
-      <div><label for="bahasa">Bahasa output</label><select id="bahasa"></select></div>
-      <div class="full" id="konsepLainBox" hidden><label for="konsepLain">Nyatakan konsep reka bentuk</label><input type="text" id="konsepLain" placeholder="Contoh: gaya batik moden, papercut, isometrik 3D"></div>
-      <div class="full"><label for="warna">Tema warna</label><div class="sel"><select id="warna"></select><span class="dots" id="dots"></span></div></div>
-      <div class="full cw" id="warnaLainBox" hidden>
-        <label for="warnaLain">Gambarkan tema warna anda</label><input type="text" id="warnaLain" placeholder="Contoh: biru laut dan emas, warna tanah, senja tropika">
-        <label>Pilih warna utama <span class="hint">(pilihan)</span></label>
-        <div class="pk"><input type="color" id="c1" value="#1d3557" aria-label="Warna 1"><input type="color" id="c2" value="#e9c46a" aria-label="Warna 2"><input type="color" id="c3" value="#f1faee" aria-label="Warna 3"><label class="chk"><input type="checkbox" id="kodOn" checked>Sertakan kod warna dalam prompt</label></div>
+      <div><label for="konsep" data-t="konsep"></label><select id="konsep"></select></div>
+      <div><label for="bahasa" data-t="bahasa"></label><select id="bahasa"></select></div>
+      <div class="full" id="konsepLainBox" hidden><label for="konsepLain" data-t="konsepLain"></label><input type="text" id="konsepLain" data-tp="phKonsepLain"></div>
+      <div class="full"><label for="warna" data-t="warna"></label><div class="sel"><select id="warna"></select><span class="dots" id="dots"></span></div></div>
+      <div class="full" id="warnaLainBox" hidden>
+        <label for="warnaLain" data-t="warnaLain"></label><input type="text" id="warnaLain" data-tp="phWarnaLain">
+        <label><span data-t="pilihWarna"></span> <span class="hint" data-t="pil"></span></label>
+        <div class="pk"><input type="color" id="c1" value="#1d3557" aria-label="1"><input type="color" id="c2" value="#e9c46a" aria-label="2"><input type="color" id="c3" value="#f1faee" aria-label="3"><label class="chk"><input type="checkbox" id="kodOn" checked><span data-t="kodOn"></span></label></div>
       </div>
     </div>
   </section>
-  <section class="card"><h2><span class="n">5</span>Konteks tambahan <span class="hint" style="font:400 13px Inter,system-ui,sans-serif;color:var(--mut)">(pilihan)</span></h2>
+  <section class="card"><h2><span class="n">5</span><span data-t="s5"></span> <span class="hint" style="font:400 13px Inter,system-ui,sans-serif;color:var(--mut)" data-t="pil"></span></h2>
     <div class="g">
-      <div class="full"><label for="masalah">Masalah atau cabaran semasa</label><textarea id="masalah" rows="2" placeholder="Contoh: Murid cepat hilang tumpuan apabila nota terlalu panjang."></textarea></div>
-      <div><label for="kekangan">Kekangan</label><input type="text" id="kekangan" placeholder="Contoh: tiada internet di kelas"></div>
-      <div><label for="contoh">Contoh atau rujukan gaya</label><input type="text" id="contoh" placeholder="Contoh: kad imbas bergambar"></div>
+      <div class="full"><label for="masalah" data-t="masalah"></label><textarea id="masalah" rows="2" data-tp="phMasalah"></textarea></div>
+      <div><label for="kekangan" data-t="kekangan"></label><input type="text" id="kekangan" data-tp="phKekangan"></div>
+      <div><label for="contoh" data-t="contoh"></label><input type="text" id="contoh" data-tp="phContoh"></div>
     </div>
   </section>
 </div>
 
 <style>
 .why{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:rgba(34,225,255,.07);border:1px solid rgba(34,225,255,.2);font-size:14px;color:#bfefff}
+.lengkap{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px}
+.lengkap span{padding:5px 10px;border-radius:999px;border:1px solid var(--line)}
+.lengkap .ok{color:#7ff0c4;border-color:rgba(127,240,196,.4)}
+.lengkap .no{color:#ffb4a8;border-color:rgba(255,140,120,.5);background:rgba(255,120,100,.08)}
+.lengkap .sy{color:#ffd98a;border-color:rgba(255,200,100,.45)}
 .tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
 .tbl .hd{background:linear-gradient(135deg,rgba(34,225,255,.16),rgba(139,108,255,.2));padding:12px 14px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .tbl .hd b{font:700 24px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tbl .hd span{color:var(--mut);font-size:13px}
+.mk{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(3,6,12,.45)}
+.mk span{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.mk i{font:700 14px 'Space Grotesk',system-ui,sans-serif;font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#060a14}
+.mk em{font-style:normal;color:var(--mut);font-size:13px}
+.mk em::before{content:'· '}
 .comp{display:grid;grid-template-columns:128px minmax(0,1fr);border-top:1px solid var(--line)}
 .comp:first-child{border-top:0}
 @media(max-width:520px){.comp{grid-template-columns:minmax(0,1fr)}}
@@ -164,18 +169,18 @@ h3.sub{font-size:14px;margin-top:18px;color:var(--mut);font-weight:500}
 .note{font-size:13px;color:var(--mut);margin:12px 0 0}
 </style>
 <aside>
-  <section class="card"><h2><span class="n">6</span>Framework &amp; prompt</h2>
+  <section class="card"><h2><span class="n">6</span><span data-t="s6"></span></h2>
     <div class="g"><div><label for="fw">Framework</label><select id="fw"></select></div>
-    <div><label for="mod">Cara AI menjawab</label><select id="mod"><option value="terus">Terus hasilkan</option><option value="tanya">Tanya dahulu</option></select></div></div>
+    <div><label for="mod" data-t="mod"></label><select id="mod"><option value="terus"></option><option value="tanya"></option></select></div></div>
     <p class="why" id="why"></p>
     <div class="lengkap" id="lengkap"></div>
-    <div class="acts"><button class="btn" id="copy">Salin prompt</button><button class="btn alt" id="save">Simpan ke pangkalan data</button><button class="btn ghost" id="reset">Kosongkan</button></div>
+    <div class="acts"><button class="btn" id="copy" data-t="copy"></button><button class="btn alt" id="save" data-t="save"></button><button class="btn ghost" id="reset" data-t="reset"></button></div>
     <p class="status" id="status" aria-live="polite"></p>
-    <div class="tbl"><div class="hd"><b id="fwName"></b><span id="fwFull"></span></div><div class="mk" id="makna"></div><div id="comps"></div></div>
-    <h3 class="sub">Prompt lengkap</h3><div class="final" id="final"></div>
-    <p class="note">Jangan masukkan nama atau maklumat peribadi murid dalam prompt. Semak semula hasil AI sebelum digunakan di bilik darjah.</p>
+    <div class="tbl"><div class="hd"><b id="fwName"></b><span data-t="makna"></span></div><div class="mk" id="makna"></div><div id="comps"></div></div>
+    <h3 class="sub" data-t="lengkapT"></h3><div class="final" id="final"></div>
+    <p class="note" data-t="note"></p>
   </section>
-  <section class="card"><h2>Rekod saya</h2><ul class="hist" id="hist" style="list-style:none;margin:0;padding:0"></ul></section>
+  <section class="card"><h2 data-t="rekod"></h2><ul class="hist" id="hist" style="list-style:none;margin:0;padding:0"></ul></section>
 </aside>
 </main>
 
@@ -183,140 +188,178 @@ h3.sub{font-size:14px;margin-top:18px;color:var(--mut);font-weight:500}
 {
 // Pautan web app Apps Script (berakhir dengan /exec)
 const API='https://script.google.com/macros/s/AKfycbzshjUxntPzVQ1-DwrHsVlWsV2KjgReEp-oyfn3XawMjZPTNll7fe9RIUTXIeKtuIk1dA/exec';
+let LG='ms';
+const T={
+ms:{tag:'Pilih bahan, murid dan gaya reka bentuk. Rakan Prompt Anda memadankan framework yang sesuai dan menyusun prompt yang siap untuk disalin.',s1:'Pengguna',nama:'Nama',sekolah:'Sekolah / institusi',pil:'(pilihan)',sy:'(disyorkan)',peranan:'Peranan anda',s2:'Bahan & kandungan',bahan:'Bahan yang ingin dihasilkan',bahanLain:'Nyatakan bahan',phBahanLain:'Contoh: kad imbas, papan cerita',subjek:'Subjek',phSubjek:'Contoh: Sains',topik:'Topik',phTopik:'Contoh: Keperluan asas tumbuhan',objektif:'Objektif / standard pembelajaran',phObjektif:'Contoh: Murid dapat menyatakan tiga keperluan asas tumbuhan.',isi:'Isi penting yang mesti ada',phIsi:'Contoh: air, cahaya matahari, udara; contoh tumbuhan di sekolah',tempoh:'Saiz, tempoh atau bilangan',tempohHint:'(kosongkan untuk guna cadangan)',phTempoh:'Contoh: A3 menegak, 60 minit, 10 slaid',cadangan:'Cadangan',s3:'Sasaran pengguna',audiens:'Audiens',tahap:'Tahap murid',penguasaan:'Tahap penguasaan kelas',bilangan:'Bilangan murid',phBil:'Contoh: 28',ppkiT:'Butiran murid PPKI',kategori:'Kategori',peringkat:'Peringkat',fungsi:'Tahap fungsi',keperluan:'Keperluan khusus',tiada:'Tiada dipilih',s4:'Reka bentuk',konsep:'Konsep reka bentuk',bahasa:'Bahasa output',konsepLain:'Nyatakan konsep reka bentuk',phKonsepLain:'Contoh: gaya batik moden, isometrik 3D',warna:'Tema warna',warnaLain:'Gambarkan tema warna anda',phWarnaLain:'Contoh: biru laut dan emas, senja tropika',pilihWarna:'Pilih warna utama',kodOn:'Sertakan kod warna dalam prompt',s5:'Konteks tambahan',masalah:'Masalah atau cabaran semasa',phMasalah:'Contoh: Murid cepat hilang tumpuan apabila nota terlalu panjang.',kekangan:'Kekangan',phKekangan:'Contoh: tiada internet di kelas',contoh:'Contoh atau rujukan gaya',phContoh:'Contoh: kad imbas bergambar',s6:'Framework & prompt',mod:'Cara AI menjawab',terus:'Terus hasilkan',tanya:'Tanya dahulu',copy:'Salin prompt',save:'Simpan ke pangkalan data',reset:'Kosongkan',makna:'Maksud setiap huruf:',lengkapT:'Prompt lengkap',note:'Jangan masukkan nama atau maklumat peribadi murid dalam prompt. Semak semula hasil AI sebelum digunakan di bilik darjah.',rekod:'Rekod saya',disyorkan:'disyorkan',sySaya:'Disyorkan untuk',pilihan:'Pilihan anda.',perlu:'Perlu diisi:',dsy:'Disyorkan:',fObj:'Objektif',fIsi:'Isi penting',kosong:'Belum ada prompt disimpan.',salinSemula:'Salin semula',disalin:'<b>Prompt disalin.</b> Tampal ke Claude atau alat AI pilihan anda.',dipilih:'Prompt telah dipilih. Tekan Ctrl+C (atau Salin) untuk menyalin.',dikosong:'Borang dikosongkan.',lama:'<b>Prompt lama disalin.</b>',gagalSalin:'Tidak dapat menyalin di paparan ini.',menyimpan:'Menyimpan…',okSheet:'<b>Disimpan</b> ke pangkalan data Google Sheets. Terima kasih!',okDb:'<b>Disimpan</b> ke pangkalan data aplikasi. Rekod akan disalurkan ke Google Sheets.',lokal:'Disimpan dalam pelayar ini sahaja.',gagal:'Gagal menyimpan:',masihSalin:'Prompt masih boleh disalin.',dihantar:'<b>Dihantar</b> ke Google Sheets.',offline:'Tiada sambungan internet. Rekod disimpan dalam pelayar ini sahaja.'},
+en:{tag:'Choose your material, learners and design style. Your Prompt Partner matches a suitable framework and builds a ready-to-copy prompt.',s1:'User',nama:'Name',sekolah:'School / institution',pil:'(optional)',sy:'(recommended)',peranan:'Your role',s2:'Material & content',bahan:'Material to create',bahanLain:'Describe the material',phBahanLain:'e.g. flash cards, storyboard',subjek:'Subject',phSubjek:'e.g. Science',topik:'Topic',phTopik:'e.g. Basic needs of plants',objektif:'Learning objective / standard',phObjektif:'e.g. Pupils can state three basic needs of plants.',isi:'Key content to include',phIsi:'e.g. water, sunlight, air; plants found at school',tempoh:'Size, duration or quantity',tempohHint:'(leave blank to use the suggestion)',phTempoh:'e.g. A3 portrait, 60 minutes, 10 slides',cadangan:'Suggested',s3:'Target users',audiens:'Audience',tahap:'Pupil level',penguasaan:'Class proficiency',bilangan:'Number of pupils',phBil:'e.g. 28',ppkiT:'PPKI pupil details',kategori:'Category',peringkat:'Level',fungsi:'Functional level',keperluan:'Specific needs',tiada:'None selected',s4:'Design',konsep:'Design concept',bahasa:'Output language',konsepLain:'Describe the design concept',phKonsepLain:'e.g. modern batik, 3D isometric',warna:'Colour theme',warnaLain:'Describe your colour theme',phWarnaLain:'e.g. navy and gold, tropical sunset',pilihWarna:'Pick main colours',kodOn:'Include colour codes in the prompt',s5:'Additional context',masalah:'Current problem or challenge',phMasalah:'e.g. Pupils lose focus when notes are too long.',kekangan:'Constraints',phKekangan:'e.g. no internet in class',contoh:'Example or style reference',phContoh:'e.g. picture flash cards',s6:'Framework & prompt',mod:'How AI should respond',terus:'Generate directly',tanya:'Ask first',copy:'Copy prompt',save:'Save to database',reset:'Clear',makna:'What each letter means:',lengkapT:'Full prompt',note:'Do not include pupils’ names or personal details in the prompt. Review AI output before using it in class.',rekod:'My records',disyorkan:'recommended',sySaya:'Recommended for',pilihan:'Your choice.',perlu:'Required:',dsy:'Recommended:',fObj:'Objective',fIsi:'Key content',kosong:'No prompts saved yet.',salinSemula:'Copy again',disalin:'<b>Prompt copied.</b> Paste it into Claude or your preferred AI tool.',dipilih:'The prompt is selected. Press Ctrl+C (or Copy) to copy it.',dikosong:'Form cleared.',lama:'<b>Previous prompt copied.</b>',gagalSalin:'Copying is not available in this view.',menyimpan:'Saving…',okSheet:'<b>Saved</b> to the Google Sheets database. Thank you!',okDb:'<b>Saved</b> to the app database. Records will be transferred to Google Sheets.',lokal:'Saved in this browser only.',gagal:'Could not save:',masihSalin:'You can still copy the prompt.',dihantar:'<b>Sent</b> to Google Sheets.',offline:'No internet connection. Saved in this browser only.'}};
+const t=k=>T[LG][k]??T.ms[k]??k;
+
+// Senarai pilihan: [nilai BM (disimpan), label English]
 const L={
- peranan:['Guru arus perdana','Guru Pendidikan Khas','Pensyarah / jurulatih guru','Pentadbir sekolah','Guru bimbingan & kaunseling','Ibu bapa / penjaga','Lain-lain'],
- bahan:['Poster','Infografik','Slaid persembahan','Video','Audio / podcast','Nota ringkas','Lembaran kerja','Kuiz','Rancangan Pengajaran Harian (RPH)','Rancangan Pendidikan Individu (RPI)','Rubrik pentaksiran','Cerita sosial','Bahan bantu mengajar (BBM)','Lain-lain'],
- audiens:['Murid','Guru','Ibu bapa / penjaga','Pentadbir','Komuniti / umum'],
- tahap:['Tahun 1','Tahun 2','Tahun 3','Tahun 4','Tahun 5','Tahun 6','Tingkatan 1','Tingkatan 2','Tingkatan 3','Tingkatan 4','Tingkatan 5','Tingkatan 6 Rendah','Tingkatan 6 Atas','Murid PPKI'],
- kategori:['Masalah Pembelajaran','Masalah Penglihatan','Masalah Pendengaran'],
- peringkat:['Sekolah rendah','Sekolah menengah'],
- fungsi:['Sederhana','Rendah','Tinggi'],
- konsep:['Profesional futuristik','Minimalis','Kartun mesra kanak-kanak','Ilustrasi flat','Doodle lukisan tangan','Profesional / korporat','Retro','Mesra disleksia (kontras tinggi, fon jelas)','Lain-lain'],
- bahasa:['Bahasa Melayu','Bahasa Inggeris','Dwibahasa (BM & BI)'],
- penguasaan:['Bercampur (pelbagai tahap)','Kebanyakannya rendah','Kebanyakannya sederhana','Kebanyakannya tinggi']};
-const KEP=['Autisme','Disleksia','ADHD','Sindrom Down','Kesukaran pertuturan','Kemahiran motor halus terhad','Lembam'];
-const WARNA=[['Futuristik neon (sian & ungu)',['#060a14','#22e1ff','#8b6cff']],['Ceria terang',['#ff6b6b','#ffd93d','#4d96ff']],['Pastel lembut',['#ffc8dd','#bde0fe','#cdeac0']],['Biru profesional',['#0b2a4a','#22b8cf','#ffffff']],['Hijau alam',['#2d6a4f','#95d5b2','#f1faee']],['Hangat',['#e76f51','#f4a261','#e9c46a']],['Jalur Gemilang',['#010066','#cc0001','#ffcc00']],['Monokrom kontras tinggi',['#000000','#ffffff','#ffd500']],['Ungu kreatif',['#5a189a','#c77dff','#fff3b0']],['Lain-lain',null]];
+ peranan:[['Guru arus perdana','Mainstream teacher'],['Guru Pendidikan Khas','Special Education teacher'],['Pensyarah / jurulatih guru','Lecturer / teacher trainer'],['Pentadbir sekolah','School administrator'],['Guru bimbingan & kaunseling','Guidance & counselling teacher'],['Ibu bapa / penjaga','Parent / guardian'],['Lain-lain','Other']],
+ bahan:[['Poster','Poster'],['Infografik','Infographic'],['Slaid persembahan','Presentation slides'],['Video','Video'],['Audio / podcast','Audio / podcast'],['Nota ringkas','Short notes'],['Lembaran kerja','Worksheet'],['Kuiz','Quiz'],['Rancangan Pengajaran Harian (RPH)','Daily Lesson Plan (RPH)'],['Rancangan Pendidikan Individu (RPI)','Individual Education Plan (IEP)'],['Rubrik pentaksiran','Assessment rubric'],['Cerita sosial','Social story'],['Bahan bantu mengajar (BBM)','Teaching aid'],['Lain-lain','Other']],
+ audiens:[['Murid','Pupils'],['Guru','Teachers'],['Ibu bapa / penjaga','Parents / guardians'],['Pentadbir','Administrators'],['Komuniti / umum','Community / public']],
+ tahap:[...[1,2,3,4,5,6].map(n=>['Tahun '+n,'Year '+n]),...[1,2,3,4,5].map(n=>['Tingkatan '+n,'Form '+n]),['Tingkatan 6 Rendah','Lower Form 6'],['Tingkatan 6 Atas','Upper Form 6'],['Murid PPKI','PPKI pupils']],
+ penguasaan:[['Bercampur (pelbagai tahap)','Mixed (varied levels)'],['Kebanyakannya rendah','Mostly low'],['Kebanyakannya sederhana','Mostly moderate'],['Kebanyakannya tinggi','Mostly high']],
+ kategori:[['Masalah Pembelajaran','Learning Disabilities'],['Masalah Penglihatan','Visual Impairment'],['Masalah Pendengaran','Hearing Impairment']],
+ peringkat:[['Sekolah rendah','Primary school'],['Sekolah menengah','Secondary school']],
+ fungsi:[['Sederhana','Moderate'],['Rendah','Low'],['Tinggi','High']],
+ konsep:[['Profesional futuristik','Professional futuristic'],['Minimalis','Minimalist'],['Kartun mesra kanak-kanak','Child-friendly cartoon'],['Ilustrasi flat','Flat illustration'],['Doodle lukisan tangan','Hand-drawn doodle'],['Profesional / korporat','Professional / corporate'],['Retro','Retro'],['Mesra disleksia (kontras tinggi, fon jelas)','Dyslexia-friendly (high contrast, clear font)'],['Lain-lain','Other']],
+ bahasa:[['Bahasa Melayu','Malay'],['Bahasa Inggeris','English'],['Dwibahasa (BM & BI)','Bilingual (Malay & English)']],
+ warna:[['Futuristik neon (sian & ungu)','Futuristic neon (cyan & violet)'],['Ceria terang','Bright and cheerful'],['Pastel lembut','Soft pastel'],['Biru profesional','Professional blue'],['Hijau alam','Nature green'],['Hangat','Warm'],['Jalur Gemilang','Jalur Gemilang'],['Monokrom kontras tinggi','High-contrast monochrome'],['Ungu kreatif','Creative purple'],['Lain-lain','Other']]};
+const KEP=[['Autisme','Autism'],['Disleksia','Dyslexia'],['ADHD','ADHD'],['Sindrom Down','Down syndrome'],['Kesukaran pertuturan','Speech difficulties'],['Kemahiran motor halus terhad','Limited fine motor skills'],['Lembam','Slow learner']];
+const WK={'Futuristik neon (sian & ungu)':['#060a14','#22e1ff','#8b6cff'],'Ceria terang':['#ff6b6b','#ffd93d','#4d96ff'],'Pastel lembut':['#ffc8dd','#bde0fe','#cdeac0'],'Biru profesional':['#0b2a4a','#22b8cf','#ffffff'],'Hijau alam':['#2d6a4f','#95d5b2','#f1faee'],'Hangat':['#e76f51','#f4a261','#e9c46a'],'Jalur Gemilang':['#010066','#cc0001','#ffcc00'],'Monokrom kontras tinggi':['#000000','#ffffff','#ffd500'],'Ungu kreatif':['#5a189a','#c77dff','#fff3b0']};
+const lab=(list,val)=>{const r=list.find(x=>x[0]===val);return r?(LG==='en'?r[1]:r[0]):val};
+
 const FW={
- RTF:{n:'R-T-F',f:'Peranan · Tugasan · Format',k:['PERANAN','TUGASAN','FORMAT'],why:'Ringkas dan pantas. Sesuai untuk bahan visual satu halaman.'},
- TAG:{n:'T-A-G',f:'Tugasan · Tindakan · Matlamat',k:['TUGASAN','TINDAKAN','MATLAMAT'],why:'Sesuai apabila matlamat pembelajaran perlu jelas dan boleh diukur.'},
- BAB:{n:'B-A-B',f:'Masalah · Hasil · Penghubung',k:['TUGASAN','TINDAKAN','PENGHUBUNG'],why:'Bermula daripada masalah semasa menuju hasil yang diingini.'},
- CARE:{n:'C-A-R-E',f:'Konteks · Tindakan · Hasil · Contoh',k:['KONTEKS','TINDAKAN','HASIL','CONTOH'],why:'Konteks dan contoh membantu AI menghasilkan gaya yang tepat.'},
- RISE:{n:'R-I-S-E',f:'Peranan · Input · Langkah · Jangkaan',k:['PERANAN','INPUT','LANGKAH','JANGKAAN'],why:'Sesuai untuk bahan berlangkah atau berstruktur seperti skrip dan RPH.'},
- SOLVE:{n:'S-O-L-V-E',f:'Situasi · Objektif · Kekangan · Visi · Pelaksanaan',k:['SITUASI','OBJEKTIF','KEKANGAN','VISI','PELAKSANAAN'],why:'Untuk keperluan kompleks yang ada kekangan, seperti RPI.'},
- DREAM:{n:'D-R-E-A-M',f:'Takrif · Kajian · Laksana · Analisis · Ukuran',k:['TAKRIF','KAJIAN','LAKSANA','ANALISIS','UKURAN'],why:'Sesuai untuk kitaran projek, kajian tindakan atau pentaksiran.'},
- PACT:{n:'P-A-C-T',f:'Masalah · Pendekatan · Kompromi · Ujian',k:['MASALAH','PENDEKATAN','KOMPROMI','UJIAN'],why:'Membantu menimbang pendekatan dan kompromi sebelum melaksana.'},
- FOCUS:{n:'F-O-C-U-S',f:'Kerangka · Rangka · Laksana · Fahami · Rumusan',k:['KERANGKA','RANGKA','LAKSANA','FAHAMI','RUMUSAN'],why:'Untuk merancang, melaksana dan menilai program atau kempen.'},
- MINDS:{n:'M-I-N-D-S',f:'Pemetaan · Siasatan · Menangani · Pembangunan · Kelestarian',k:['PEMETAAN','SIASATAN','MENANGANI','PEMBANGUNAN','KELESTARIAN'],why:'Untuk perancangan strategik jangka panjang.'}};
-const MAKNA={"RTF": [["R", "Role", "Peranan"], ["T", "Task", "Tugasan"], ["F", "Format", "Format"]], "TAG": [["T", "Task", "Tugasan"], ["A", "Action", "Tindakan"], ["G", "Goal", "Matlamat"]], "BAB": [["B", "Before", "Keadaan sekarang"], ["A", "After", "Hasil diingini"], ["B", "Bridge", "Penghubung"]], "CARE": [["C", "Context", "Konteks"], ["A", "Action", "Tindakan"], ["R", "Result", "Hasil"], ["E", "Example", "Contoh"]], "RISE": [["R", "Role", "Peranan"], ["I", "Input", "Input"], ["S", "Steps", "Langkah"], ["E", "Expectation", "Jangkaan"]], "SOLVE": [["S", "Situation", "Situasi"], ["O", "Objective", "Objektif"], ["L", "Limitations", "Kekangan"], ["V", "Vision", "Visi"], ["E", "Execution", "Pelaksanaan"]], "DREAM": [["D", "Define", "Takrif"], ["R", "Research", "Kajian"], ["E", "Execute", "Laksana"], ["A", "Analyse", "Analisis"], ["M", "Measure", "Ukuran"]], "PACT": [["P", "Problem", "Masalah"], ["A", "Approach", "Pendekatan"], ["C", "Compromise", "Kompromi"], ["T", "Test", "Ujian"]], "FOCUS": [["F", "Frame", "Kerangka"], ["O", "Outline", "Rangka"], ["C", "Carry out", "Laksana"], ["U", "Understand", "Fahami"], ["S", "Summarise", "Rumusan"]], "MINDS": [["M", "Map", "Pemetaan"], ["I", "Investigate", "Siasatan"], ["N", "Navigate", "Menangani"], ["D", "Develop", "Pembangunan"], ["S", "Sustain", "Kelestarian"]]};
+ RTF:{n:'R-T-F',k:{ms:['PERANAN','TUGASAN','FORMAT'],en:['ROLE','TASK','FORMAT']},why:{ms:'Ringkas dan pantas. Sesuai untuk bahan visual satu halaman.',en:'Short and quick. Suits one-page visual materials.'}},
+ TAG:{n:'T-A-G',k:{ms:['TUGASAN','TINDAKAN','MATLAMAT'],en:['TASK','ACTION','GOAL']},why:{ms:'Sesuai apabila matlamat pembelajaran perlu jelas dan boleh diukur.',en:'Suits tasks where the learning goal must be clear and measurable.'}},
+ BAB:{n:'B-A-B',k:{ms:['TUGASAN','TINDAKAN','PENGHUBUNG'],en:['BEFORE','AFTER','BRIDGE']},why:{ms:'Bermula daripada masalah semasa menuju hasil yang diingini.',en:'Moves from the current problem to the desired result.'}},
+ CARE:{n:'C-A-R-E',k:{ms:['KONTEKS','TINDAKAN','HASIL','CONTOH'],en:['CONTEXT','ACTION','RESULT','EXAMPLE']},why:{ms:'Konteks dan contoh membantu AI menghasilkan gaya yang tepat.',en:'Context and examples help the AI match the right style.'}},
+ RISE:{n:'R-I-S-E',k:{ms:['PERANAN','INPUT','LANGKAH','JANGKAAN'],en:['ROLE','INPUT','STEPS','EXPECTATION']},why:{ms:'Sesuai untuk bahan berlangkah atau berstruktur seperti skrip dan RPH.',en:'Suits step-by-step or structured materials such as scripts and lesson plans.'}},
+ SOLVE:{n:'S-O-L-V-E',k:{ms:['SITUASI','OBJEKTIF','KEKANGAN','VISI','PELAKSANAAN'],en:['SITUATION','OBJECTIVE','LIMITATIONS','VISION','EXECUTION']},why:{ms:'Untuk keperluan kompleks yang ada kekangan, seperti RPI.',en:'For complex needs with constraints, such as an IEP.'}},
+ DREAM:{n:'D-R-E-A-M',k:{ms:['TAKRIF','KAJIAN','LAKSANA','ANALISIS','UKURAN'],en:['DEFINE','RESEARCH','EXECUTE','ANALYSE','MEASURE']},why:{ms:'Sesuai untuk kitaran projek, kajian tindakan atau pentaksiran.',en:'Suits project cycles, action research or assessment.'}},
+ PACT:{n:'P-A-C-T',k:{ms:['MASALAH','PENDEKATAN','KOMPROMI','UJIAN'],en:['PROBLEM','APPROACH','COMPROMISE','TEST']},why:{ms:'Membantu menimbang pendekatan dan kompromi sebelum melaksana.',en:'Helps weigh approaches and trade-offs before acting.'}},
+ FOCUS:{n:'F-O-C-U-S',k:{ms:['KERANGKA','RANGKA','LAKSANA','FAHAMI','RUMUSAN'],en:['FRAME','OUTLINE','CARRY OUT','UNDERSTAND','SUMMARISE']},why:{ms:'Untuk merancang, melaksana dan menilai program atau kempen.',en:'For planning, running and evaluating programmes or campaigns.'}},
+ MINDS:{n:'M-I-N-D-S',k:{ms:['PEMETAAN','SIASATAN','MENANGANI','PEMBANGUNAN','KELESTARIAN'],en:['MAP','INVESTIGATE','NAVIGATE','DEVELOP','SUSTAIN']},why:{ms:'Untuk perancangan strategik jangka panjang.',en:'For long-term strategic planning.'}}};
+const MAKNA={RTF:[['R','Role','Peranan'],['T','Task','Tugasan'],['F','Format','Format']],TAG:[['T','Task','Tugasan'],['A','Action','Tindakan'],['G','Goal','Matlamat']],BAB:[['B','Before','Keadaan sekarang'],['A','After','Hasil diingini'],['B','Bridge','Penghubung']],CARE:[['C','Context','Konteks'],['A','Action','Tindakan'],['R','Result','Hasil'],['E','Example','Contoh']],RISE:[['R','Role','Peranan'],['I','Input','Input'],['S','Steps','Langkah'],['E','Expectation','Jangkaan']],SOLVE:[['S','Situation','Situasi'],['O','Objective','Objektif'],['L','Limitations','Kekangan'],['V','Vision','Visi'],['E','Execution','Pelaksanaan']],DREAM:[['D','Define','Takrif'],['R','Research','Kajian'],['E','Execute','Laksana'],['A','Analyse','Analisis'],['M','Measure','Ukuran']],PACT:[['P','Problem','Masalah'],['A','Approach','Pendekatan'],['C','Compromise','Kompromi'],['T','Test','Ujian']],FOCUS:[['F','Frame','Kerangka'],['O','Outline','Rangka'],['C','Carry out','Laksana'],['U','Understand','Fahami'],['S','Summarise','Rumusan']],MINDS:[['M','Map','Pemetaan'],['I','Investigate','Siasatan'],['N','Navigate','Menangani'],['D','Develop','Pembangunan'],['S','Sustain','Kelestarian']]};
 const REC={'Poster':'RTF','Infografik':'RTF','Slaid persembahan':'CARE','Video':'RISE','Audio / podcast':'RISE','Nota ringkas':'TAG','Lembaran kerja':'TAG','Kuiz':'TAG','Rancangan Pengajaran Harian (RPH)':'RISE','Rancangan Pendidikan Individu (RPI)':'SOLVE','Rubrik pentaksiran':'DREAM','Cerita sosial':'CARE','Bahan bantu mengajar (BBM)':'BAB','Lain-lain':'RTF'};
-const AIROLE={'Poster':'pereka grafik pendidikan','Infografik':'pereka infografik pendidikan','Slaid persembahan':'pereka bahan persembahan pendidikan','Video':'penulis skrip video pendidikan','Audio / podcast':'penulis skrip audio pendidikan','Nota ringkas':'guru pakar subjek','Lembaran kerja':'pereka bahan pentaksiran bilik darjah','Kuiz':'pereka item pentaksiran','Rancangan Pengajaran Harian (RPH)':'guru cemerlang dan perancang kurikulum','Rancangan Pendidikan Individu (RPI)':'guru Pendidikan Khas berpengalaman menyediakan RPI','Rubrik pentaksiran':'pakar pentaksiran bilik darjah','Cerita sosial':'guru Pendidikan Khas yang mahir menulis cerita sosial','Bahan bantu mengajar (BBM)':'pereka bahan bantu mengajar'};
-const SPEC={'Poster':'Nyatakan susun atur, tajuk utama, teks ringkas, cadangan ilustrasi dan hierarki visual.','Infografik':'Bahagikan kepada 4 hingga 6 bahagian bernombor dengan ikon, fakta ringkas dan aliran visual atas ke bawah.','Slaid persembahan':'Untuk setiap slaid, sediakan tajuk, maksimum tiga isi ringkas, cadangan visual dan nota penceramah.','Video':'Sediakan skrip berbabak dengan narasi, visual setiap babak, teks pada skrin dan anggaran masa.','Audio / podcast':'Sediakan skrip dengan pembuka, isi, penutup, arahan nada suara dan kesan bunyi.','Nota ringkas':'Gunakan tajuk kecil, poin ringkas, contoh mudah dan ringkasan akhir.','Lembaran kerja':'Sediakan arahan jelas, soalan tiga aras (mudah, sederhana, mencabar) dan skema jawapan.','Kuiz':'Sediakan soalan pelbagai pilihan dengan jawapan betul, penjelasan ringkas dan aras kesukaran.','Rancangan Pengajaran Harian (RPH)':'Ikut format RPH: standard kandungan, standard pembelajaran, objektif, kriteria kejayaan, aktiviti (set induksi, langkah pengajaran, penutup), BBM, pentaksiran dan ruang refleksi.','Rancangan Pendidikan Individu (RPI)':'Ikut struktur RPI: tahap pencapaian semasa (tanpa data peribadi), matlamat jangka panjang, objektif jangka pendek yang boleh diukur, strategi, BBM, kaedah penilaian dan tempoh semakan.','Rubrik pentaksiran':'Sediakan jadual rubrik dengan kriteria, empat tahap pencapaian dan deskriptor yang boleh diperhatikan.','Cerita sosial':'Tulis cerita sosial pendek dalam ayat mudah orang pertama, dengan cadangan gambar bagi setiap halaman.','Bahan bantu mengajar (BBM)':'Cadangkan reka bentuk BBM, bahan diperlukan, cara guna dan penyesuaian untuk murid berbeza.'};
-const ACC={'Masalah Penglihatan':'sediakan alternatif teks besar atau Braille, huraian audio dan kontras tinggi','Masalah Pendengaran':'utamakan visual, sari kata dan cadangan isyarat Bahasa Isyarat Malaysia (BIM)','Masalah Pembelajaran':'gunakan ayat pendek, langkah kecil, sokongan visual dan pengulangan'};
-const SAIZ={'Poster':'A3 menegak','Infografik':'A4 menegak, 5 bahagian','Slaid persembahan':'8 hingga 10 slaid','Video':'video 2 hingga 3 minit','Audio / podcast':'audio 3 hingga 5 minit','Nota ringkas':'satu halaman A4','Lembaran kerja':'1 hingga 2 halaman A4, 6 hingga 9 soalan','Kuiz':'10 soalan','Rancangan Pengajaran Harian (RPH)':'satu sesi 60 minit','Rancangan Pendidikan Individu (RPI)':'tempoh semakan satu penggal','Rubrik pentaksiran':'4 kriteria, 4 tahap pencapaian','Cerita sosial':'6 hingga 8 halaman pendek','Bahan bantu mengajar (BBM)':'untuk satu kumpulan 4 hingga 6 murid'};
-const HASIL={'Poster':'teks lengkap untuk setiap bahagian poster, susun atur dan cadangan visual, serta satu prompt imej dalam bahasa Inggeris untuk alat penjana imej','Infografik':'teks lengkap untuk setiap bahagian, cadangan ikon dan susun atur, serta satu prompt imej dalam bahasa Inggeris untuk alat penjana imej','Slaid persembahan':'kandungan penuh setiap slaid berserta nota penceramah','Video':'skrip video penuh','Audio / podcast':'skrip audio penuh','Nota ringkas':'nota lengkap','Lembaran kerja':'lembaran kerja lengkap berserta skema jawapan','Kuiz':'semua soalan kuiz berserta jawapan dan penjelasan','Rancangan Pengajaran Harian (RPH)':'RPH lengkap','Rancangan Pendidikan Individu (RPI)':'draf RPI lengkap','Rubrik pentaksiran':'jadual rubrik lengkap','Cerita sosial':'cerita sosial lengkap','Bahan bantu mengajar (BBM)':'reka bentuk BBM lengkap'};
-const FIELDS=['nama','sekolah','subjek','topik','objektif','tempoh','masalah','kekangan','contoh','bahanLain','peranan','bahan','audiens','tahap','kategori','peringkat','fungsi','konsep','bahasa','warna','konsepLain','warnaLain','c1','c2','c3','isi','penguasaan','bilangan','mod'];
+// Teks prompt mengikut bahan: [BM, English]
+const AIROLE={'Poster':['pereka grafik pendidikan','an educational graphic designer'],'Infografik':['pereka infografik pendidikan','an educational infographic designer'],'Slaid persembahan':['pereka bahan persembahan pendidikan','an educational presentation designer'],'Video':['penulis skrip video pendidikan','an educational video scriptwriter'],'Audio / podcast':['penulis skrip audio pendidikan','an educational audio scriptwriter'],'Nota ringkas':['guru pakar subjek','an expert subject teacher'],'Lembaran kerja':['pereka bahan pentaksiran bilik darjah','a classroom assessment designer'],'Kuiz':['pereka item pentaksiran','an assessment item writer'],'Rancangan Pengajaran Harian (RPH)':['guru cemerlang dan perancang kurikulum','an excellent teacher and curriculum planner'],'Rancangan Pendidikan Individu (RPI)':['guru Pendidikan Khas berpengalaman menyediakan RPI','an experienced Special Education teacher who prepares IEPs'],'Rubrik pentaksiran':['pakar pentaksiran bilik darjah','a classroom assessment specialist'],'Cerita sosial':['guru Pendidikan Khas yang mahir menulis cerita sosial','a Special Education teacher skilled in writing social stories'],'Bahan bantu mengajar (BBM)':['pereka bahan bantu mengajar','a teaching aid designer']};
+const SPEC={'Poster':['Nyatakan susun atur, tajuk utama, teks ringkas, cadangan ilustrasi dan hierarki visual.','Specify the layout, main heading, short text, illustration ideas and visual hierarchy.'],'Infografik':['Bahagikan kepada 4 hingga 6 bahagian bernombor dengan ikon, fakta ringkas dan aliran visual atas ke bawah.','Divide it into 4 to 6 numbered sections with icons, short facts and a top-to-bottom visual flow.'],'Slaid persembahan':['Untuk setiap slaid, sediakan tajuk, maksimum tiga isi ringkas, cadangan visual dan nota penceramah.','For every slide, provide a title, no more than three short points, a visual idea and speaker notes.'],'Video':['Sediakan skrip berbabak dengan narasi, visual setiap babak, teks pada skrin dan anggaran masa.','Provide a scene-by-scene script with narration, visuals for each scene, on-screen text and timings.'],'Audio / podcast':['Sediakan skrip dengan pembuka, isi, penutup, arahan nada suara dan kesan bunyi.','Provide a script with an opening, main content, closing, voice tone directions and sound effects.'],'Nota ringkas':['Gunakan tajuk kecil, poin ringkas, contoh mudah dan ringkasan akhir.','Use subheadings, short points, simple examples and a final summary.'],'Lembaran kerja':['Sediakan arahan jelas, soalan tiga aras (mudah, sederhana, mencabar) dan skema jawapan.','Provide clear instructions, questions at three levels (easy, moderate, challenging) and an answer key.'],'Kuiz':['Sediakan soalan pelbagai pilihan dengan jawapan betul, penjelasan ringkas dan aras kesukaran.','Provide multiple-choice questions with the correct answer, a short explanation and the difficulty level.'],'Rancangan Pengajaran Harian (RPH)':['Ikut format RPH: standard kandungan, standard pembelajaran, objektif, kriteria kejayaan, aktiviti (set induksi, langkah pengajaran, penutup), BBM, pentaksiran dan ruang refleksi.','Follow the Malaysian RPH format: content standard, learning standard, objectives, success criteria, activities (set induction, teaching steps, closure), teaching aids, assessment and space for reflection.'],'Rancangan Pendidikan Individu (RPI)':['Ikut struktur RPI: tahap pencapaian semasa (tanpa data peribadi), matlamat jangka panjang, objektif jangka pendek yang boleh diukur, strategi, BBM, kaedah penilaian dan tempoh semakan.','Follow the IEP (RPI) structure: present level of performance (no personal data), long-term goals, measurable short-term objectives, strategies, teaching aids, evaluation methods and review period.'],'Rubrik pentaksiran':['Sediakan jadual rubrik dengan kriteria, empat tahap pencapaian dan deskriptor yang boleh diperhatikan.','Provide a rubric table with criteria, four performance levels and observable descriptors.'],'Cerita sosial':['Tulis cerita sosial pendek dalam ayat mudah orang pertama, dengan cadangan gambar bagi setiap halaman.','Write a short social story in simple first-person sentences, with a picture idea for each page.'],'Bahan bantu mengajar (BBM)':['Cadangkan reka bentuk BBM, bahan diperlukan, cara guna dan penyesuaian untuk murid berbeza.','Suggest the teaching aid design, materials needed, how to use it and adaptations for different pupils.']};
+const SAIZ={'Poster':['A3 menegak','A3 portrait'],'Infografik':['A4 menegak, 5 bahagian','A4 portrait, 5 sections'],'Slaid persembahan':['8 hingga 10 slaid','8 to 10 slides'],'Video':['video 2 hingga 3 minit','a 2 to 3 minute video'],'Audio / podcast':['audio 3 hingga 5 minit','3 to 5 minutes of audio'],'Nota ringkas':['satu halaman A4','one A4 page'],'Lembaran kerja':['1 hingga 2 halaman A4, 6 hingga 9 soalan','1 to 2 A4 pages, 6 to 9 questions'],'Kuiz':['10 soalan','10 questions'],'Rancangan Pengajaran Harian (RPH)':['satu sesi 60 minit','one 60-minute lesson'],'Rancangan Pendidikan Individu (RPI)':['tempoh semakan satu penggal','a review period of one term'],'Rubrik pentaksiran':['4 kriteria, 4 tahap pencapaian','4 criteria, 4 performance levels'],'Cerita sosial':['6 hingga 8 halaman pendek','6 to 8 short pages'],'Bahan bantu mengajar (BBM)':['untuk satu kumpulan 4 hingga 6 murid','for one group of 4 to 6 pupils']};
+const HASIL={'Poster':['teks lengkap untuk setiap bahagian poster, susun atur dan cadangan visual, serta satu prompt imej dalam bahasa Inggeris untuk alat penjana imej','the complete text for every section of the poster, the layout and visual ideas, plus one English image prompt for an image generator'],'Infografik':['teks lengkap untuk setiap bahagian, cadangan ikon dan susun atur, serta satu prompt imej dalam bahasa Inggeris untuk alat penjana imej','the complete text for every section, icon and layout ideas, plus one English image prompt for an image generator'],'Slaid persembahan':['kandungan penuh setiap slaid berserta nota penceramah','the full content of every slide with speaker notes'],'Video':['skrip video penuh','the full video script'],'Audio / podcast':['skrip audio penuh','the full audio script'],'Nota ringkas':['nota lengkap','the complete notes'],'Lembaran kerja':['lembaran kerja lengkap berserta skema jawapan','the complete worksheet with an answer key'],'Kuiz':['semua soalan kuiz berserta jawapan dan penjelasan','all quiz questions with answers and explanations'],'Rancangan Pengajaran Harian (RPH)':['RPH lengkap','the complete lesson plan'],'Rancangan Pendidikan Individu (RPI)':['draf RPI lengkap','a complete draft IEP'],'Rubrik pentaksiran':['jadual rubrik lengkap','the complete rubric table'],'Cerita sosial':['cerita sosial lengkap','the complete social story'],'Bahan bantu mengajar (BBM)':['reka bentuk BBM lengkap','the complete teaching aid design']};
+const ACC={'Masalah Penglihatan':['sediakan alternatif teks besar atau Braille, huraian audio dan kontras tinggi','provide large-print or Braille alternatives, audio description and high contrast'],'Masalah Pendengaran':['utamakan visual, sari kata dan cadangan isyarat Bahasa Isyarat Malaysia (BIM)','prioritise visuals, captions and suggested Malaysian Sign Language (BIM) signs'],'Masalah Pembelajaran':['gunakan ayat pendek, langkah kecil, sokongan visual dan pengulangan','use short sentences, small steps, visual support and repetition']};
+const FIELDS=['nama','sekolah','subjek','topik','objektif','isi','tempoh','masalah','kekangan','contoh','bahanLain','peranan','bahan','audiens','tahap','penguasaan','bilangan','kategori','peringkat','fungsi','konsep','bahasa','warna','konsepLain','warnaLain','c1','c2','c3','mod'];
 
 const $=id=>document.getElementById(id);
-const lc=s=>s.toLowerCase().replace(/\(([a-z]+)\)/g,(m,a)=>'('+a.toUpperCase()+')');
+const E=()=>LG==='en'?1:0;
+const lc=s=>s.toLowerCase().replace(/\(([a-z\/]+)\)/g,(m,a)=>'('+a.toUpperCase()+')').replace(/\biep\b/g,'IEP');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const v=id=>$(id).value.trim();
-const opts=(id,list)=>$(id).innerHTML=list.map(x=>`<option>${esc(x)}</option>`).join('');
-for(const k in L)opts(k,L[k]);
-opts('warna',WARNA.map(w=>w[0]));
-$('keperluan').innerHTML=KEP.map(k=>`<label><input type="checkbox" value="${esc(k)}">${esc(k)}</label>`).join('');
 let fw='RTF',auto=true,edits={},comps=[];
-
-const konsep=()=>v('konsep')==='Lain-lain'?(v('konsepLain')||'konsep pilihan sendiri'):v('konsep');
-const warnaKod=()=>v('warna')==='Lain-lain'?[v('c1'),v('c2'),v('c3')]:(WARNA.find(x=>x[0]===v('warna'))||WARNA[0])[1];
-const warna=()=>{if(v('warna')!=='Lain-lain'){const w=WARNA.find(x=>x[0]===v('warna'))||WARNA[0];return `${w[0]} (${w[1].join(', ')})`}const d=v('warnaLain')||'tema warna pilihan sendiri';return $('kodOn').checked?`${d} (${warnaKod().join(', ')})`:d};
 const isGuru=()=>!/Ibu bapa/.test(v('peranan'));
+const murid=()=>v('audiens')==='Murid'&&isGuru();
+const isPPKI=()=>murid()&&v('tahap')==='Murid PPKI';
 const kep=()=>[...$('keperluan').querySelectorAll('input:checked')].map(i=>i.value);
-const isPPKI=()=>v('audiens')==='Murid'&&isGuru()&&v('tahap')==='Murid PPKI';
-function fwSelect(){const rec=REC[v('bahan')]||'RTF';$('fw').innerHTML=Object.entries(FW).map(([k,f],i)=>`<option value="${k}"${k===fw?' selected':''}>${i+1}. ${f.n}${k===rec?'  — disyorkan':''}</option>`).join('')}
-function ctx(){
-  const bahan=v('bahan')==='Lain-lain'?(v('bahanLain')||'bahan pembelajaran'):v('bahan');
-  const subjek=v('subjek')||'[subjek]',topik=v('topik')||'[topik]',tahap=v('tahap'),k=kep();
+
+function fillSelects(){for(const k in L){const cur=$(k).value;$(k).innerHTML=L[k].map(([m,e])=>`<option value="${esc(m)}">${esc(LG==='en'?e:m)}</option>`).join('');if(cur)$(k).value=cur}
+  const ck=kep();$('keperluan').innerHTML=KEP.map(([m,e])=>`<label><input type="checkbox" value="${esc(m)}"${ck.includes(m)?' checked':''}>${esc(LG==='en'?e:m)}</label>`).join('');
+  $('mod').options[0].textContent=t('terus');$('mod').options[1].textContent=t('tanya')}
+function applyLang(){document.documentElement.lang=LG==='en'?'en':'ms';
+  $('appName').innerHTML=LG==='en'?'Your <span>Prompt</span> Partner':'Rakan <span>Prompt</span> Anda';document.title=LG==='en'?'Your Prompt Partner':'Rakan Prompt Anda';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LG));
+  fillSelects();hist();update()}
+
+function ctx(){const e=E(),b=v('bahan');
+  const bahan=b==='Lain-lain'?(v('bahanLain')||(e?'learning material':'bahan pembelajaran')):lab(L.bahan,b);
+  const subjek=v('subjek')||(e?'[subject]':'[subjek]'),topik=v('topik')||(e?'[topic]':'[topik]'),tahap=v('tahap'),k=kep().map(x=>lab(KEP,x));
   let aud;
-  if(v('audiens')==='Murid'&&isGuru()){aud=isPPKI()?`murid Program Pendidikan Khas Integrasi (PPKI) kategori ${v('kategori')}, ${v('peringkat').toLowerCase()}, tahap fungsi ${v('fungsi').toLowerCase()}`+(k.length?`, dengan keperluan ${k.join(', ')}`:''):`murid ${tahap}`}
-  else aud=v('audiens').toLowerCase();
+  if(murid()){aud=isPPKI()?(e?`pupils in the Special Education Integration Programme (PPKI), category ${lab(L.kategori,v('kategori'))}, ${lc(lab(L.peringkat,v('peringkat')))}, ${lc(lab(L.fungsi,v('fungsi')))} functional level`+(k.length?`, with ${k.join(', ')}`:''):`murid Program Pendidikan Khas Integrasi (PPKI) kategori ${v('kategori')}, ${v('peringkat').toLowerCase()}, tahap fungsi ${v('fungsi').toLowerCase()}`+(k.length?`, dengan keperluan ${k.join(', ')}`:'')):(e?`${lab(L.tahap,tahap)} pupils`:`murid ${tahap}`)}
+  else aud=lc(lab(L.audiens,v('audiens')));
   const obj=v('objektif');
-  const kur=!(v('audiens')==='Murid'&&isGuru())?'':isPPKI()?'Selaraskan dengan kurikulum yang digunakan murid (KSSR/KSSM atau KSSR/KSSM Pendidikan Khas). ':/^Tahun/.test(tahap)?'Selaraskan dengan KSSR. ':/Tingkatan 6/.test(tahap)?'Selaraskan dengan sukatan Tingkatan Enam (STPM). ':'Selaraskan dengan KSSM. ';
-  const ppki=isPPKI()?`Penyesuaian inklusif: ${ACC[v('kategori')]}; elakkan label kebolehan dan sediakan pilihan cara murid memberi respons. `:'';
-  const goal=obj?`Selepas menggunakan bahan ini, ${obj.replace(/^./,c=>c.toLowerCase())}`:`Membantu ${aud} memahami ${topik} dengan jelas dan aktif.`;
-  const design=`Konsep reka bentuk: ${konsep()}. Tema warna: ${warna()}.`;
-  const lang=`Bahasa output: ${v('bahasa')}.`,saiz=v('tempoh')||SAIZ[bahan]||'',size=saiz?` Saiz/bilangan: ${saiz}.`:'';
-  const isi=v('isi')?` Isi wajib: ${v('isi')}.`:'';
-  const murid=v('audiens')==='Murid'&&isGuru();
-  const kelas=murid?`Profil kelas: tahap penguasaan ${v('penguasaan').toLowerCase()}${v('bilangan')?`, ${v('bilangan')} orang murid`:''}.${/RPH|Lembaran|Kuiz|BBM|Slaid/.test(bahan)?' Sediakan aktiviti terbeza untuk murid yang memerlukan sokongan dan yang memerlukan cabaran.':''} `:'';
-  const std=murid&&!obj?'Jika standard pembelajaran tidak dinyatakan, pilih standard yang paling sesuai dan nyatakannya. ':'';
-  const spec=SPEC[bahan]||'Nyatakan struktur, isi utama dan cadangan visual dengan jelas.';
-  const role=`${AIROLE[bahan]||'pakar reka bentuk instruksi'} yang membantu seorang ${v('peranan').toLowerCase()} di Malaysia`;
-  const masalah=v('masalah')||`Bahan sedia ada tentang ${topik} kurang menarik dan sukar difahami.`;
-  const kekangan=v('kekangan')||'Gunakan bahan yang mudah didapati dan sesuai dengan masa bilik darjah.';
-  return{bahan,subjek,topik,aud,kur:kur+std+kelas,ppki,goal,design,lang,size,spec:spec+isi,role,masalah,kekangan,contoh:v('contoh'),task:`Hasilkan ${lc(bahan)} tentang "${topik}" bagi subjek ${subjek} untuk ${aud}.`};
+  let kur='';
+  if(murid())kur=isPPKI()?(e?'Align with the curriculum the pupils follow (KSSR/KSSM or KSSR/KSSM Special Education). ':'Selaraskan dengan kurikulum yang digunakan murid (KSSR/KSSM atau KSSR/KSSM Pendidikan Khas). '):/^Tahun/.test(tahap)?(e?'Align with the Malaysian primary curriculum (KSSR). ':'Selaraskan dengan KSSR. '):/Tingkatan 6/.test(tahap)?(e?'Align with the Form Six (STPM) syllabus. ':'Selaraskan dengan sukatan Tingkatan Enam (STPM). '):(e?'Align with the Malaysian secondary curriculum (KSSM). ':'Selaraskan dengan KSSM. ');
+  const std=murid()&&!obj?(e?'If no learning standard is given, choose the most suitable one and state it. ':'Jika standard pembelajaran tidak dinyatakan, pilih standard yang paling sesuai dan nyatakannya. '):'';
+  const terbeza=/RPH|Lembaran|Kuiz|BBM|Slaid/.test(b);
+  const kelas=murid()?(e?`Class profile: ${lc(lab(L.penguasaan,v('penguasaan')))} proficiency${v('bilangan')?`, ${v('bilangan')} pupils`:''}.${terbeza?' Include differentiated activities for pupils who need support and for those who need a challenge.':''} `:`Profil kelas: tahap penguasaan ${v('penguasaan').toLowerCase()}${v('bilangan')?`, ${v('bilangan')} orang murid`:''}.${terbeza?' Sediakan aktiviti terbeza untuk murid yang memerlukan sokongan dan yang memerlukan cabaran.':''} `):'';
+  const ppki=isPPKI()?(e?`Inclusive adaptations: ${ACC[v('kategori')][1]}; avoid ability labels and offer choices in how pupils respond. `:`Penyesuaian inklusif: ${ACC[v('kategori')][0]}; elakkan label kebolehan dan sediakan pilihan cara murid memberi respons. `):'';
+  const goal=obj?(e?`After using this material, ${obj.replace(/^./,c=>c.toLowerCase())}`:`Selepas menggunakan bahan ini, ${obj.replace(/^./,c=>c.toLowerCase())}`):(e?`Help ${aud} understand ${topik} clearly and actively.`:`Membantu ${aud} memahami ${topik} dengan jelas dan aktif.`);
+  const kon=v('konsep')==='Lain-lain'?(v('konsepLain')||(e?'a concept of my choice':'konsep pilihan sendiri')):lab(L.konsep,v('konsep'));
+  const design=(e?'Design concept: ':'Konsep reka bentuk: ')+kon+'. '+(e?'Colour theme: ':'Tema warna: ')+warnaTxt()+'.';
+  const saiz=v('tempoh')||(SAIZ[b]?SAIZ[b][e]:'');
+  const lang=(e?'Output language: ':'Bahasa output: ')+lab(L.bahasa,v('bahasa'))+'.',size=saiz?(e?` Size/quantity: ${saiz}.`:` Saiz/bilangan: ${saiz}.`):'';
+  const isi=v('isi')?(e?` Must include: ${v('isi')}.`:` Isi wajib: ${v('isi')}.`):'';
+  const spec=(SPEC[b]?SPEC[b][e]:(e?'Set out the structure, main content and visual ideas clearly.':'Nyatakan struktur, isi utama dan cadangan visual dengan jelas.'))+isi;
+  const per=lc(lab(L.peranan,v('peranan')));
+  const role=e?`${AIROLE[b]?AIROLE[b][1]:'an instructional design expert'} supporting a ${per} in Malaysia`:`${AIROLE[b]?AIROLE[b][0]:'pakar reka bentuk instruksi'} yang membantu seorang ${per} di Malaysia`;
+  const masalah=v('masalah')||(e?`Existing materials on ${topik} are not engaging and are hard to understand.`:`Bahan sedia ada tentang ${topik} kurang menarik dan sukar difahami.`);
+  const kekangan=v('kekangan')||(e?'Use easily available materials that fit normal lesson time.':'Gunakan bahan yang mudah didapati dan sesuai dengan masa bilik darjah.');
+  const task=e?`Create ${/^[aeiou]/i.test(bahan)?'an':'a'} ${lc(bahan)} on "${topik}" for ${subjek} for ${aud}.`:`Hasilkan ${lc(bahan)} tentang "${topik}" bagi subjek ${subjek} untuk ${aud}.`;
+  return{e,bahan,subjek,topik,aud,per,kur:kur+std+kelas,ppki,goal,design,lang,size,spec,role,masalah,kekangan,contoh:v('contoh'),task};
 }
 function build(c){const F=`${c.spec} ${c.design} ${c.lang}${c.size}`,b=lc(c.bahan);
+  if(c.e)return{
+  RTF:[`Act as ${c.role}.`,`${c.task} ${c.goal} ${c.kur}${c.ppki}`,F],
+  TAG:[`${c.task} ${c.kur}`,`Act as ${c.role}. ${F} ${c.ppki}`,c.goal],
+  BAB:[`Current situation: ${c.masalah}`,`Desired result: ${c.task} ${c.goal}`,`Build this ${b} step by step. ${F} ${c.kur}${c.ppki}`],
+  CARE:[`I am a ${c.per} in Malaysia. Audience: ${c.aud}. ${c.masalah} ${c.kur}`,`${c.task} ${F} ${c.ppki}`,c.goal,c.contoh?`Follow this style: ${c.contoh}.`:'Use concrete examples that are close to pupils’ everyday life in Malaysia.'],
+  RISE:[`Imagine you are ${c.role}.`,`Subject: ${c.subjek}. Topic: ${c.topik}. Audience: ${c.aud}. ${c.design} ${c.lang}${c.size}`,`${c.task} ${c.spec} ${c.kur}${c.ppki}`,c.goal],
+  SOLVE:[`${c.masalah} Audience: ${c.aud}.`,c.goal,c.kekangan,`Final result: an inclusive ${b}. ${c.design} ${c.lang}`,`Propose a step-by-step plan and produce it. ${c.spec} ${c.kur}${c.ppki}`],
+  DREAM:[`Define the problem: ${c.masalah}`,`Review two or three suitable teaching approaches for ${c.aud}, such as active learning or Universal Design for Learning (UDL).`,`${c.task} ${F} ${c.kur}${c.ppki}`,'Describe how the teacher can evaluate the material’s effectiveness while using it.',`${c.goal} State observable success indicators.`],
+  PACT:[c.masalah,`Propose an approach for this task: ${c.task} ${c.goal} ${F} ${c.kur}${c.ppki}`,`${c.kekangan} Identify trade-offs, such as time versus depth of content.`,`Explain how to test the material’s effectiveness with ${c.aud}.`],
+  FOCUS:[`Goal: ${c.goal}`,`Outline the structure of the ${b}: ${c.spec}`,`${c.task} ${c.design} ${c.lang}${c.size} ${c.kur}${c.ppki}`,`Suggest ways to gather feedback from ${c.aud}.`,'Summarise improvements for the next version.'],
+  MINDS:[`Map the needs and background of ${c.aud} for the topic ${c.topik}.`,'Investigate suitable existing strategies and resources.',`Address these needs: ${c.kekangan} ${c.ppki}`,`${c.task} ${c.goal} ${F} ${c.kur}`,'Suggest how this material can be reused and extended across the year.']}[fw];
   return{
   RTF:[`Bertindak sebagai ${c.role}.`,`${c.task} ${c.goal} ${c.kur}${c.ppki}`,F],
   TAG:[`${c.task} ${c.kur}`,`Bertindak sebagai ${c.role}. ${F} ${c.ppki}`,c.goal],
   BAB:[`Masalah sekarang: ${c.masalah}`,`Hasil yang diingini: ${c.task} ${c.goal}`,`Bina ${b} ini langkah demi langkah. ${F} ${c.kur}${c.ppki}`],
-  CARE:[`Saya ${v('peranan').toLowerCase()} di Malaysia. Audiens: ${c.aud}. ${c.masalah} ${c.kur}`,`${c.task} ${F} ${c.ppki}`,c.goal,c.contoh?`Rujuk gaya ini: ${c.contoh}.`:'Gunakan contoh konkrit yang dekat dengan kehidupan murid di Malaysia.'],
+  CARE:[`Saya ${c.per} di Malaysia. Audiens: ${c.aud}. ${c.masalah} ${c.kur}`,`${c.task} ${F} ${c.ppki}`,c.goal,c.contoh?`Rujuk gaya ini: ${c.contoh}.`:'Gunakan contoh konkrit yang dekat dengan kehidupan murid di Malaysia.'],
   RISE:[`Bayangkan anda ${c.role}.`,`Subjek: ${c.subjek}. Topik: ${c.topik}. Audiens: ${c.aud}. ${c.design} ${c.lang}${c.size}`,`${c.task} ${c.spec} ${c.kur}${c.ppki}`,c.goal],
-  SOLVE:[`${c.masalah} Audiens: ${c.aud}.`,c.goal,c.kekangan,`Hasil akhir: ${b} yang inklusif. ${c.design} ${c.lang}`,`Cadangkan pelan langkah demi langkah untuk menghasilkannya. ${c.spec} ${c.kur}${c.ppki}`],
+  SOLVE:[`${c.masalah} Audiens: ${c.aud}.`,c.goal,c.kekangan,`Hasil akhir: ${b} yang inklusif. ${c.design} ${c.lang}`,`Cadangkan pelan langkah demi langkah dan hasilkannya. ${c.spec} ${c.kur}${c.ppki}`],
   DREAM:[`Takrifkan masalah: ${c.masalah}`,`Kaji dua atau tiga pendekatan pedagogi yang sesuai untuk ${c.aud}, seperti pembelajaran aktif atau Universal Design for Learning (UDL).`,`${c.task} ${F} ${c.kur}${c.ppki}`,'Huraikan cara guru menilai keberkesanan bahan semasa digunakan.',`${c.goal} Nyatakan petunjuk kejayaan yang boleh diperhatikan.`],
   PACT:[c.masalah,`Cadangkan pendekatan untuk tugasan ini: ${c.task} ${c.goal} ${F} ${c.kur}${c.ppki}`,`${c.kekangan} Kenal pasti kompromi, contohnya masa berbanding kedalaman isi.`,`Perincikan cara menguji keberkesanan bahan bersama ${c.aud}.`],
   FOCUS:[`Matlamat: ${c.goal}`,`Gariskan struktur ${b}: ${c.spec}`,`${c.task} ${c.design} ${c.lang}${c.size} ${c.kur}${c.ppki}`,`Cadangkan cara mendapatkan maklum balas daripada ${c.aud}.`,'Rumuskan penambahbaikan untuk versi seterusnya.'],
   MINDS:[`Petakan keperluan dan latar ${c.aud} bagi topik ${c.topik}.`,'Siasat strategi dan sumber sedia ada yang sesuai.',`Teliti dan penuhi keperluan berikut: ${c.kekangan} ${c.ppki}`,`${c.task} ${c.goal} ${F} ${c.kur}`,'Cadangkan cara bahan ini boleh diguna semula dan dikembangkan sepanjang tahun.']}[fw];
 }
-function prompt(){const f=FW[fw];return `Framework: ${f.n}\n\n`+f.k.map((k,i)=>`${k}: ${(comps[i]||'').trim().replace(/\s+/g,' ')}`).join('\n')+'\n\n'+penutup()}
-function penutup(){const b=v('bahan')==='Lain-lain'?'bahan':lc(v('bahan'));const h=HASIL[v('bahan')]||`${b} yang lengkap`;
-  return v('mod')==='tanya'?`ARAHAN OUTPUT: Sebelum mula, tanya maksimum tiga soalan yang benar-benar penting dalam satu mesej. Selepas saya menjawab, hasilkan ${h} dalam satu jawapan. Tandakan fakta yang perlu saya semak, dan jangan masukkan data peribadi murid.`
-  :`ARAHAN OUTPUT: Terus hasilkan ${h} dalam satu jawapan, sedia untuk digunakan. Jangan bertanya soalan susulan. Jika ada maklumat yang tidak dinyatakan, buat andaian yang munasabah dan senaraikan andaian itu secara ringkas di hujung jawapan. Tandakan fakta yang perlu saya semak, dan jangan masukkan data peribadi murid.`}
-function grow(){document.querySelectorAll('.comp textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'})}
+const warnaKod=()=>v('warna')==='Lain-lain'?[v('c1'),v('c2'),v('c3')]:(WK[v('warna')]||WK['Futuristik neon (sian & ungu)']);
+function warnaTxt(){if(v('warna')!=='Lain-lain')return `${lab(L.warna,v('warna'))} (${warnaKod().join(', ')})`;const d=v('warnaLain')||(E()?'a colour theme of my choice':'tema warna pilihan sendiri');return $('kodOn').checked?`${d} (${warnaKod().join(', ')})`:d}
+function penutup(){const e=E(),b=v('bahan'),h=HASIL[b]?HASIL[b][e]:(e?'the complete material':'bahan yang lengkap');
+  if(v('mod')==='tanya')return e?`OUTPUT INSTRUCTIONS: Before you start, ask no more than three truly essential questions in a single message. After I answer, produce ${h} in one response. Flag any facts I should check, and do not include pupils’ personal data.`:`ARAHAN OUTPUT: Sebelum mula, tanya maksimum tiga soalan yang benar-benar penting dalam satu mesej. Selepas saya menjawab, hasilkan ${h} dalam satu jawapan. Tandakan fakta yang perlu saya semak, dan jangan masukkan data peribadi murid.`;
+  return e?`OUTPUT INSTRUCTIONS: Produce ${h} straight away in one response, ready to use. Do not ask follow-up questions. If any information is missing, make reasonable assumptions and list them briefly at the end. Flag any facts I should check, and do not include pupils’ personal data.`:`ARAHAN OUTPUT: Terus hasilkan ${h} dalam satu jawapan, sedia untuk digunakan. Jangan bertanya soalan susulan. Jika ada maklumat yang tidak dinyatakan, buat andaian yang munasabah dan senaraikan andaian itu secara ringkas di hujung jawapan. Tandakan fakta yang perlu saya semak, dan jangan masukkan data peribadi murid.`}
+function prompt(){const k=FW[fw].k[LG];return `Framework: ${FW[fw].n}\n\n`+k.map((x,i)=>`${x}: ${(comps[i]||'').trim().replace(/\s+/g,' ')}`).join('\n')+'\n\n'+penutup()}
+function grow(){document.querySelectorAll('.comp textarea').forEach(x=>{x.style.height='auto';x.style.height=x.scrollHeight+2+'px'})}
 function update(){
-  $('bahanLainBox').hidden=v('bahan')!=='Lain-lain';
-  $('tahapBox').hidden=!(v('audiens')==='Murid'&&isGuru());
-  document.querySelectorAll('.kelasF').forEach(e=>e.hidden=!(v('audiens')==='Murid'&&isGuru()));
-  $('tempoh').placeholder=SAIZ[v('bahan')]?`Cadangan: ${SAIZ[v('bahan')]}`:'Contoh: A3 menegak, 60 minit, 10 slaid';
-  const L2=[['Subjek',v('subjek'),1],['Topik',v('topik'),1],['Objektif',v('objektif'),0],['Isi penting',v('isi'),0]];
-  $('lengkap').innerHTML=L2.map(([n,x,w])=>`<span class="${x?'ok':w?'no':'sy'}">${x?'✓':w?'Perlu diisi:':'Disyorkan:'} ${n}</span>`).join('');
+  const b=v('bahan');
+  $('bahanLainBox').hidden=b!=='Lain-lain';
+  $('tahapBox').hidden=!murid();document.querySelectorAll('.kelasF').forEach(x=>x.hidden=!murid());
   $('ppkiBox').hidden=!isPPKI();
-  const k=kep();$('kepSum').textContent=k.length?k.join(', '):'Tiada dipilih';
   $('konsepLainBox').hidden=v('konsep')!=='Lain-lain';$('warnaLainBox').hidden=v('warna')!=='Lain-lain';
-  $('dots').innerHTML=warnaKod().map(c=>`<i style="background:${c}"></i>`).join('');
-  if(auto)fw=REC[v('bahan')]||'RTF';fwSelect();
-  const f=FW[fw],rec=REC[v('bahan')]||'RTF';
-  $('fwName').textContent=f.n;$('fwFull').textContent='Maksud setiap huruf:';
-  $('makna').innerHTML=MAKNA[fw].map(([h,e,m])=>`<span><i>${h}</i>${e}<em>${m}</em></span>`).join('');
-  $('why').textContent=(fw===rec?`Disyorkan untuk ${lc(v('bahan'))}. `:'Pilihan anda. ')+f.why;
-  const fresh=build(ctx());comps=fresh.map((t,i)=>edits[fw+i]??t.replace(/\s+/g,' ').trim());
-  $('comps').innerHTML=f.k.map((k,i)=>`<div class="comp"><div class="k">${k}${edits[fw+i]!=null?`<button type="button" data-r="${i}">Pulihkan auto</button>`:''}</div><textarea data-i="${i}" rows="2" aria-label="${k}">${esc(comps[i])}</textarea></div>`).join('');
+  $('dots').innerHTML=warnaKod().map(c=>`<i style="background:${esc(c)}"></i>`).join('');
+  const k=kep();$('kepSum').textContent=k.length?k.map(x=>lab(KEP,x)).join(', '):t('tiada');
+  $('tempoh').placeholder=SAIZ[b]?`${t('cadangan')}: ${SAIZ[b][E()]}`:t('phTempoh');
+  const chk=[['subjek',v('subjek'),1],['topik',v('topik'),1],['fObj',v('objektif'),0],['fIsi',v('isi'),0]];
+  $('lengkap').innerHTML=chk.map(([n,x,w])=>`<span class="${x?'ok':w?'no':'sy'}">${x?'✓':w?t('perlu'):t('dsy')} ${esc(t(n))}</span>`).join('');
+  const rec=REC[b]||'RTF';if(auto)fw=rec;
+  $('fw').innerHTML=Object.entries(FW).map(([key,f],i)=>`<option value="${key}"${key===fw?' selected':''}>${i+1}. ${f.n}${key===rec?'  ★':''}</option>`).join('');
+  const f=FW[fw];$('fwName').textContent=f.n;
+  $('makna').innerHTML=MAKNA[fw].map(([h,en,ms])=>`<span><i>${h}</i>${en}${LG==='en'?'':`<em>${ms}</em>`}</span>`).join('');
+  $('why').textContent=(fw===rec?`★ ${t('sySaya')} ${lc(lab(L.bahan,b))}. `:t('pilihan')+' ')+f.why[LG];
+  const fresh=build(ctx());comps=fresh.map((x,i)=>edits[LG+fw+i]??x.replace(/\s+/g,' ').trim());
+  $('comps').innerHTML=f.k[LG].map((x,i)=>`<div class="comp"><div class="k">${x}${edits[LG+fw+i]!=null?`<button type="button" data-r="${i}">${LG==='en'?'Restore auto':'Pulihkan auto'}</button>`:''}</div><textarea data-i="${i}" rows="2" aria-label="${x}">${esc(comps[i])}</textarea></div>`).join('');
   grow();$('final').textContent=prompt();
-  try{localStorage.setItem('pg-form2',JSON.stringify({fw,auto,kep:k,v:FIELDS.reduce((o,id)=>(o[id]=$(id).value,o),{})}))}catch(e){}
+  try{localStorage.setItem('rpa-form',JSON.stringify({fw,auto,LG,kep:k,v:FIELDS.reduce((o,id)=>(o[id]=$(id).value,o),{}),kodOn:$('kodOn').checked}))}catch(x){}
 }
-$('comps').addEventListener('input',e=>{const i=+e.target.dataset.i;if(isNaN(i))return;comps[i]=e.target.value;edits[fw+i]=e.target.value;grow();$('final').textContent=prompt()});
+$('comps').addEventListener('input',e=>{const i=+e.target.dataset.i;if(isNaN(i))return;comps[i]=e.target.value;edits[LG+fw+i]=e.target.value;grow();$('final').textContent=prompt()});
 $('comps').addEventListener('change',update);
-$('comps').addEventListener('click',e=>{const r=e.target.dataset.r;if(r==null)return;delete edits[fw+r];update()});
+$('comps').addEventListener('click',e=>{const r=e.target.dataset.r;if(r==null)return;delete edits[LG+fw+r];update()});
 $('fw').addEventListener('change',()=>{fw=$('fw').value;auto=fw===(REC[v('bahan')]||'RTF');update()});
 $('bahan').addEventListener('change',()=>{auto=true});
-FIELDS.forEach(id=>$(id).addEventListener(/^(INPUT|TEXTAREA)$/.test($(id).tagName)?'input':'change',update));
+FIELDS.forEach(id=>$(id).addEventListener(/^(INPUT|TEXTAREA)$/.test($(id).tagName)&&$(id).type!=='color'?'input':'change',update));
+['c1','c2','c3'].forEach(id=>$(id).addEventListener('input',update));
 $('keperluan').addEventListener('change',update);$('kodOn').addEventListener('change',update);
 document.addEventListener('click',e=>{if(!$('kepBox').contains(e.target))$('kepBox').open=false});
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{if(LG===b.dataset.l)return;const old=LG;LG=b.dataset.l;
+  if(v('bahasa')===(old==='en'?'Bahasa Inggeris':'Bahasa Melayu'))$('bahasa').value=LG==='en'?'Bahasa Inggeris':'Bahasa Melayu';applyLang()}));
 
-try{const sv=JSON.parse(localStorage.getItem('pg-form2')||'null');if(sv){fw=sv.fw||fw;auto=sv.auto!==false;for(const id in sv.v)if($(id)&&sv.v[id]!=null&&[...($(id).options||[{value:sv.v[id]}])].some(o=>o.value===sv.v[id]))$(id).value=sv.v[id];$('keperluan').querySelectorAll('input').forEach(i=>i.checked=(sv.kep||[]).includes(i.value))}}catch(e){}
+fillSelects();
+try{const sv=JSON.parse(localStorage.getItem('rpa-form')||'null');if(sv){fw=sv.fw||fw;auto=sv.auto!==false;LG=sv.LG==='en'?'en':'ms';fillSelects();
+  for(const id in sv.v){const el=$(id);if(!el||sv.v[id]==null)continue;if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===sv.v[id]))el.value=sv.v[id]}
+  $('keperluan').querySelectorAll('input').forEach(i=>i.checked=(sv.kep||[]).includes(i.value));$('kodOn').checked=sv.kodOn!==false}}catch(x){}
 new ResizeObserver(grow).observe($('comps'));
-update();
 
 function flash(h){$('status').innerHTML=h}
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(prompt());flash('<b>Prompt disalin.</b> Tampal ke Claude atau alat AI pilihan anda.')}catch(e){const r=document.createRange();r.selectNodeContents($('final'));getSelection().removeAllRanges();getSelection().addRange(r);flash('Prompt telah dipilih. Tekan Ctrl+C (atau Salin) untuk menyalin.')}};
-$('reset').onclick=()=>{['subjek','topik','objektif','tempoh','masalah','kekangan','contoh','bahanLain','konsepLain','warnaLain'].forEach(k=>$(k).value='');edits={};update();flash('Borang dikosongkan.')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(prompt());flash(t('disalin'))}catch(e){const r=document.createRange();r.selectNodeContents($('final'));getSelection().removeAllRanges();getSelection().addRange(r);flash(t('dipilih'))}};
+$('reset').onclick=()=>{['subjek','topik','objektif','isi','tempoh','masalah','kekangan','contoh','bahanLain','konsepLain','warnaLain','bilangan'].forEach(k=>$(k).value='');edits={};update();flash(t('dikosong'))};
 function hist(){let h=[];try{h=JSON.parse(localStorage.getItem('pg-hist')||'[]')}catch(e){}
-  $('hist').innerHTML=h.length?h.slice(0,8).map((r,i)=>`<li><b>${esc(r.bahan)}</b> · ${esc(r.framework)} · ${esc(r.topik)}<br><span style="color:var(--mut)">${esc(r.masa)}</span> <button type="button" data-h="${i}">Salin semula</button></li>`).join(''):'<li style="color:var(--mut)">Belum ada prompt disimpan.</li>';
-  $('hist').onclick=async e=>{const i=e.target.dataset.h;if(i==null)return;try{await navigator.clipboard.writeText(h[i].prompt);flash('<b>Prompt lama disalin.</b>')}catch(x){flash('Tidak dapat menyalin di paparan ini.')}}}
-hist();
-function rekod(){const c=ctx(),now=new Date(),pad=n=>String(n).padStart(2,'0'),p=isPPKI();
-  return{id:now.getTime().toString(36)+Math.random().toString(36).slice(2,7),masa:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`,nama:v('nama'),sekolah:v('sekolah'),peranan:v('peranan'),bahan:c.bahan,framework:FW[fw].n,subjek:v('subjek'),topik:v('topik'),audiens:v('audiens'),tahap:v('audiens')==='Murid'&&isGuru()?v('tahap'):'',kategori:p?`${v('kategori')} (${v('peringkat')}, fungsi ${v('fungsi')})`:'',keperluan:p?kep().join(', '):'',konsep:konsep(),warna:warna(),bahasa:v('bahasa'),prompt:prompt()}}
+  $('hist').innerHTML=h.length?h.slice(0,8).map((r,i)=>`<li><b>${esc(r.bahan)}</b> · ${esc(r.framework)} · ${esc(r.topik)}<br><span style="color:var(--mut)">${esc(r.masa)}</span> <button type="button" data-h="${i}">${esc(t('salinSemula'))}</button></li>`).join(''):`<li style="color:var(--mut)">${esc(t('kosong'))}</li>`;
+  $('hist').onclick=async e=>{const i=e.target.dataset.h;if(i==null)return;try{await navigator.clipboard.writeText(h[i].prompt);flash(t('lama'))}catch(x){flash(t('gagalSalin'))}}}
+function rekod(){const now=new Date(),pad=n=>String(n).padStart(2,'0'),p=isPPKI(),b=v('bahan');
+  return{id:now.getTime().toString(36)+Math.random().toString(36).slice(2,7),masa:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`,nama:v('nama'),sekolah:v('sekolah'),peranan:v('peranan'),bahan:b==='Lain-lain'?(v('bahanLain')||'Lain-lain'):b,framework:FW[fw].n,subjek:v('subjek'),topik:v('topik'),audiens:v('audiens'),tahap:murid()?v('tahap'):'',kategori:p?`${v('kategori')} (${v('peringkat')}, fungsi ${v('fungsi')})`:'',keperluan:p?kep().join(', '):'',konsep:v('konsep')==='Lain-lain'?(v('konsepLain')||'Lain-lain'):v('konsep'),warna:v('warna')==='Lain-lain'?(v('warnaLain')||'Lain-lain'):v('warna'),bahasa:v('bahasa'),prompt:prompt(),antaramuka:LG==='en'?'English':'Bahasa Melayu'}}
 function simpanLokal(r){try{const h=JSON.parse(localStorage.getItem('pg-hist')||'[]');h.unshift(r);localStorage.setItem('pg-hist',JSON.stringify(h.slice(0,30)))}catch(e){}hist()}
+applyLang();
 $('save').onclick=async()=>{
   const r=rekod();simpanLokal(r);$('save').disabled=true;flash('Menyimpan ke Google Sheets…');
   const body=JSON.stringify(r);
